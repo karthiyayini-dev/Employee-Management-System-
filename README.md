@@ -198,34 +198,46 @@ $env:DB_PASSWORD="your_mysql_password"
 
 ## 9. Running & Testing Instructions
 
-### Backend (`backend/`)
-Run the automated JUnit 5 + MockMvc test suite (uses H2 in MySQL mode, no live DB required):
-```bash
-cd backend
-mvn test
-```
-Start the Spring Boot API server on `http://localhost:8080`:
-```bash
-cd backend
-mvn spring-boot:run
-```
+### Option A: Quick Start (`dev` Profile — No MySQL Setup Required)
+Empaxis includes a `dev` Spring profile backed by an in-memory H2 database (MySQL compatibility mode) and `DevDataSeeder` so you can run the full application immediately:
 
-### Frontend (`frontend/`)
-Install dependencies, start the Vite dev server (proxies `/api` -> `http://localhost:8080`), or build for production:
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Production build verification:
-```bash
-cd frontend
-npm run build
-```
+1. **Start the Backend (`http://localhost:8080`):**
+   ```powershell
+   cd backend
+   mvn spring-boot:run "-Dspring-boot.run.profiles=dev"
+   ```
+2. **Start the Frontend (`http://localhost:5173`):**
+   ```powershell
+   cd frontend
+   npm install
+   npm run dev
+   ```
+3. **Open the App:** Visit **`http://localhost:5173`** in your browser.
 
-### Demo Accounts (from `database/seed.sql` / `DataSeeder`)
-- **Admin:** `admin@empaxis.com` / `Admin@123`
-- **Employees:** `alice@empaxis.com`, `bob@empaxis.com`, `carol@empaxis.com`, `david@empaxis.com`, `eva@empaxis.com` / `Employee@123`
+### Option B: Full MySQL 8.x Mode
+1. Load `database/schema.sql` and `database/seed.sql` into MySQL (see Section 8).
+2. Set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` in your environment.
+3. Start the backend (`cd backend; mvn spring-boot:run`) and frontend (`cd frontend; npm run dev`), then open **`http://localhost:5173`**.
+
+### Automated Tests & Production Build
+- **Backend tests (20 JUnit 5 + MockMvc tests, H2 MySQL mode):**
+  ```powershell
+  cd backend
+  mvn test
+  ```
+- **Frontend production build check:**
+  ```powershell
+  cd frontend
+  npm run build
+  ```
+
+### Demo Accounts & How to Sign In
+- **Admin Sign In (Domain-Restricted OTP):**
+  1. On the login page, switch to the **Admin Sign In (OTP)** tab.
+  2. Enter `admin@empaxis.com` (must match `app.security.admin.allowed-email-domains`, default `empaxis.com`) and click **Send OTP**.
+  3. Enter the 6-digit `devOtp` shown in the local dev banner (or backend console) to sign in.
+- **Employee Sign In (Email + Password):**
+  - `alice@empaxis.com`, `bob@empaxis.com`, `carol@empaxis.com`, `david@empaxis.com`, or `eva@empaxis.com` with password **`Employee@123`**.
 
 ---
 
